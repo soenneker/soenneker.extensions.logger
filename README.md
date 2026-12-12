@@ -17,7 +17,7 @@ dotnet add package Soenneker.Extensions.Logger
 ```csharp
 using Soenneker.Extensions.Logger;
 
-TimeZoneInfo reportingZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+TimeZoneInfo reportingZone = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
 logger.LogStartupInformation(reportingZone);
 ```
 
