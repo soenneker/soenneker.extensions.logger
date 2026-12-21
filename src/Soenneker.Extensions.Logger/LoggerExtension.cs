@@ -9,6 +9,10 @@ namespace Soenneker.Extensions.Logger;
 /// </summary>
 public static class LoggerExtension
 {
+    private static readonly Action<ILogger, string, string, Exception?> _logTime =
+        LoggerMessage.Define<string, string>(LogLevel.Debug, default, "Current time: {time} ({timeZoneId})",
+            new LogDefineOptions { SkipEnabledCheck = true });
+
     /// <summary>
     /// Logs startup information, including the current time in the specified time zone, using the provided logger.
     /// </summary>
@@ -21,7 +25,7 @@ public static class LoggerExtension
 
         logger.LogDebug("----- Startup information -----");
 
-        logger.LogDebug("Current time: {time} ({timeZoneId})", DateTimeOffset.UtcNow.ToTz(timeZoneInfo).ToPreciseFormat(), timeZoneInfo.Id);
+        _logTime(logger, DateTimeOffset.UtcNow.ToTz(timeZoneInfo).ToPreciseFormat(), timeZoneInfo.Id, null);
 
         logger.LogDebug("----- /Startup information -----");
     }
